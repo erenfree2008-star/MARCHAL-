@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H.K.Y WINTER</title>
+
+<style>
+:root{--neon:#7df9ff;--gold:#f5c77a}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Tahoma,Arial;color:#fff;text-align:center;
+  overflow:hidden;
+  background:#000;
+}
+
+/* Video background */
+#bgvideo{
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  object-fit:cover; z-index:-2;
+}
+
+/* Particles overlay */
+canvas{position:fixed; inset:0; z-index:-1}
+
+/* Title */
+.title{
+  margin:24px 0;font-size:34px;color:var(--neon);
+  text-shadow:0 0 10px var(--neon),0 0 30px #00e5ff;
+}
+
+/* Buttons */
+.btn{
+  display:block;margin:10px auto;width:88%;padding:14px;
+  border-radius:30px;border:2px solid var(--neon);
+  color:var(--neon);text-decoration:none;
+  box-shadow:0 0 15px var(--neon);
+}
+.btn:hover{background:var(--neon);color:#000}
+.gold{border-color:var(--gold);color:var(--gold);box-shadow:0 0 15px var(--gold)}
+.gold:hover{background:var(--gold);color:#000}
+
+/* Card */
+.card{
+  background:rgba(0,0,0,.6);margin:12px;padding:18px;
+  border-radius:22px;box-shadow:0 0 30px rgba(125,249,255,.25)
+}
+.hidden{display:none}
+
+/* Avatar */
+.avatar{
+  width:110px;height:110px;border-radius:50%;
+  margin:10px auto;background-size:cover;background-position:center;
+  box-shadow:0 0 20px var(--neon)
+}
+
+/* Like */
+.like{display:inline-flex;gap:6px;background:#111;padding:6px 12px;border-radius:20px;cursor:pointer}
+
+/* Footer */
+.footer{font-size:12px;opacity:.7;margin:12px}
+</style>
+</head>
+
+<body>
+
+<video id="bgvideo" autoplay loop muted>
+  <source src="https://h.uguu.se/VNzemoao.mp4" type="video/mp4">
+</video>
+
+<canvas id="fx"></canvas>
+
+<audio id="music" autoplay loop>
+  <source src="https://d.uguu.se/QhprLBZh.mp3" type="audio/mpeg">
+</audio>
+
+<div id="home">
+  <div class="title">❄️ 𝑯.𝑲.𝒀 𝑾𝑰𝑵𝑻𝑬𝑹 ❄️</div>
+
+  <a class="btn" onclick="openSec('guilds')">🏛 النقابات</a>
+  <a class="btn" onclick="openSec('princes')">👑 الأمراء</a>
+  <a class="btn" onclick="openSec('dukes')">⚜️ الدوقات</a>
+  <a class="btn" onclick="openSec('ranks')">🛡 الرتب العليا</a>
+
+  <div class="footer">DEV • 𝑀𝐴𝑅𝐶𝐻𝐴𝐿 𝐿𝑂𝑉𝐸 𝐴𝐿𝐿</div>
+</div>
+
+<div id="guilds" class="hidden card">
+  <h2>🏛 النقابات</h2>
+  <p>☀️ <b>Black Lotus</b> — نقابة الصيف</p>
+  <a class="btn gold" href="https://chat.whatsapp.com/ETX4uKtiCBJ9XkJ8aYUcuG">دخول الجروب</a>
+
+  <p>🍂 <b>Winter Wolves</b> — نقابة الخريف</p>
+  <a class="btn gold" href="https://chat.whatsapp.com/CEIZDpDd9g0BhUOaEl8dUA">دخول الجروب</a>
+
+  <p>🌸 <b>Frozen Crown</b> — نقابة الربيع</p>
+  <a class="btn gold" href="https://chat.whatsapp.com/DsfOddIfMWF38WrS7i38p1">دخول الجروب</a>
+
+  <a class="btn" onclick="goHome()">⬅️ رجوع</a>
+</div>
+
+<div id="princes" class="hidden card">
+  <h2>👑 الأمراء</h2>
+  <div class="avatar" style="background-image:url('https://o.uguu.se/ksYTSMCh.jpg')"></div>
+  <h3>Makima</h3>
+  <p>أميرة التحكم والدهاء</p>
+  <div class="like" onclick="like(this)">❤️ <span>0</span></div>
+
+  <hr>
+
+  <div class="avatar" style="background-image:url('https://d.uguu.se/vbNYOstG.jpg')"></div>
+  <h3>Levi</h3>
+  <p>أمير الظل والحسم</p>
+  <div class="like" onclick="like(this)">❤️ <span>0</span></div>
+
+  <a class="btn" onclick="goHome()">⬅️ رجوع</a>
+</div>
+
+<div id="dukes" class="hidden card">
+  <h2>⚜️ الدوقات</h2>
+  <div class="avatar" style="background-image:url('https://d.uguu.se/XoCMbzpQ.jpg')"></div>
+  <h3>Gojo</h3>
+  <div class="like" onclick="like(this)">❤️ <span>0</span></div>
+
+  <hr>
+
+  <div class="avatar" style="background-image:url('https://n.uguu.se/SkQywiTV.jpg')"></div>
+  <h3>Itachi</h3>
+  <div class="like" onclick="like(this)">❤️ <span>0</span></div>
+
+  <a class="btn" onclick="goHome()">⬅️ رجوع</a>
+</div>
+
+<div id="ranks" class="hidden card">
+  <h2>🛡 الرتب العليا</h2>
+  <div class="avatar" style="background-image:url('https://h.uguu.se/yGhmsoEK.jpg')"></div>
+  <h3>Aizen</h3>
+  <div class="like" onclick="like(this)">❤️ <span>0</span></div>
+
+  <hr>
+
+  <div class="avatar" style="background-image:url('https://h.uguu.se/AXOzcUMC.jpg')"></div>
+  <h3>Sukuna</h3>
+  <div class="like" onclick="like(this)">❤️ <span>0</span></div>
+
+  <a class="btn" onclick="goHome()">⬅️ رجوع</a>
+</div>
+
+<script>
+function openSec(id){home.style.display="none";document.getElementById(id).style.display="block"}
+function goHome(){location.reload()}
+function like(el){const s=el.querySelector('span');s.textContent=+s.textContent+1}
+
+/* particles overlay */
+const c=document.getElementById('fx'),ctx=c.getContext('2d');
+function rs(){c.width=innerWidth;c.height=innerHeight}rs();window.onresize=rs;
+let p=[...Array(80)].map(()=>({x:Math.random()*c.width,y:Math.random()*c.height,v:Math.random()+.3}));
+(function a(){
+ctx.clearRect(0,0,c.width,c.height);
+ctx.fillStyle='rgba(125,249,255,.7)';
+p.forEach(o=>{o.y+=o.v;if(o.y>c.height)o.y=0;x.beginPath();ctx.arc(o.x,o.y,2,0,7);ctx.fill()});
+requestAnimationFrame(a)
+})();
+</script>
+
+</body>
+</html>
